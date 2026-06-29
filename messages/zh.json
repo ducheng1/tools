@@ -1,0 +1,9 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "home_page": "首页",
+  "about_page": "关于页",
+  "example_message": "欢迎来到您的i18n应用。",
+  "language_label": "语言",
+  "current_locale": "当前语言: {locale}",
+  "learn_router": "学习Paraglide JS"
+}
