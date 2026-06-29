@@ -2,6 +2,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import NotFound from '#/components/common/NotFound'
+import Layout from '#/layouts'
 import { getLocale } from '#/paraglide/runtime'
 import appCss from '#/styles/index.css?url'
 
@@ -45,7 +46,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <Layout>{children}</Layout>
         <TanStackDevtools
           config={{
             position: 'bottom-right',

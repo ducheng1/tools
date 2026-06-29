@@ -1,5 +1,6 @@
 import antfu from '@antfu/eslint-config'
 import pluginPrettier from 'eslint-plugin-prettier/recommended'
+import pluginTailwindcss from 'eslint-plugin-tailwindcss'
 
 export default antfu(
   {
@@ -12,7 +13,20 @@ export default antfu(
       'antfu/if-newline': 'off',
       'react-refresh/only-export-components': 'off',
     },
-    ignores: ['./src/routeTree.gen.ts'],
+    formatters: {
+      markdown: 'prettier',
+      css: 'prettier',
+    },
+    ignores: ['./src/routeTree.gen.ts', './src/paraglide/**'],
+  },
+  // tailwindcss
+  {
+    extends: [pluginTailwindcss.configs.recommended],
+    settings: {
+      tailwindcss: {
+        cssConfigPath: './src/styles/tailwind.css',
+      },
+    },
   },
   pluginPrettier,
 )
