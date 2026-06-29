@@ -1,11 +1,17 @@
 import type { PropsWithChildren } from 'react'
+import { SidebarProvider } from '#/components/ui/sidebar'
+import Header from './components/header'
+import Sider from './components/sider'
 
 function Layout({ children }: PropsWithChildren) {
   return (
-    <div>
-      Layout
-      <main>{children}</main>
-    </div>
+    <SidebarProvider>
+      <Sider />
+      <div className="grow">
+        <Header />
+        <main className="min-h-content p-4">{children}</main>
+      </div>
+    </SidebarProvider>
   )
 }
 

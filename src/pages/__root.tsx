@@ -2,6 +2,9 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import NotFound from '#/components/common/NotFound'
+import { ThemeProvider } from '#/components/common/ThemeProvider'
+import { Toaster } from '#/components/ui/sonner'
+import { TooltipProvider } from '#/components/ui/tooltip'
 import Layout from '#/layouts'
 import { getLocale } from '#/paraglide/runtime'
 import appCss from '#/styles/index.css?url'
@@ -25,7 +28,7 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'TanStack Start Starter',
+        title: 'Developer Tools',
       },
     ],
     links: [
@@ -41,12 +44,17 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={getLocale()}>
+    <html lang={getLocale()} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body>
-        <Layout>{children}</Layout>
+        <ThemeProvider defaultTheme="system" storageKey="tools-theme">
+          <TooltipProvider>
+            <Layout>{children}</Layout>
+          </TooltipProvider>
+          <Toaster />
+        </ThemeProvider>
         <TanStackDevtools
           config={{
             position: 'bottom-right',

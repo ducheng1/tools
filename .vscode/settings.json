@@ -60,5 +60,8 @@
   },
   "files.readonlyInclude": {
     "**/routeTree.gen.ts": true
-  }
+  },
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "tailwindCSS.classFunctions": ["cva", "cn", "clsx", "twMerge"],
+  "tailwindCSS.classAttributes": ["class", "className"]
 }

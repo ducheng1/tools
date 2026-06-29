@@ -8,51 +8,93 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as rootRouteImport } from './pages/__root'
+import { Route as Char123LocaleChar125IndexRouteImport } from './pages/{-$locale}/index'
+import { Route as Char123LocaleChar125EncryptHashRouteImport } from './pages/{-$locale}/encrypt/hash'
+import { Route as ApiEncryptHashRouteImport } from './pages/api/encrypt/hash'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const Char123LocaleChar125IndexRoute =
+  Char123LocaleChar125IndexRouteImport.update({
+    id: '/{-$locale}/',
+    path: '/{-$locale}/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char123LocaleChar125EncryptHashRoute =
+  Char123LocaleChar125EncryptHashRouteImport.update({
+    id: '/{-$locale}/encrypt/hash',
+    path: '/{-$locale}/encrypt/hash',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiEncryptHashRoute = ApiEncryptHashRouteImport.update({
+  id: '/api/encrypt/hash',
+  path: '/api/encrypt/hash',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
+  '/api/encrypt/hash': typeof ApiEncryptHashRoute
+  '/{-$locale}/encrypt/hash': typeof Char123LocaleChar125EncryptHashRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/{-$locale}': typeof Char123LocaleChar125IndexRoute
+  '/api/encrypt/hash': typeof ApiEncryptHashRoute
+  '/{-$locale}/encrypt/hash': typeof Char123LocaleChar125EncryptHashRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
+  '/api/encrypt/hash': typeof ApiEncryptHashRoute
+  '/{-$locale}/encrypt/hash': typeof Char123LocaleChar125EncryptHashRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/{-$locale}/' | '/api/encrypt/hash' | '/{-$locale}/encrypt/hash'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/{-$locale}' | '/api/encrypt/hash' | '/{-$locale}/encrypt/hash'
+  id:
+    | '__root__'
+    | '/{-$locale}/'
+    | '/api/encrypt/hash'
+    | '/{-$locale}/encrypt/hash'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
+  ApiEncryptHashRoute: typeof ApiEncryptHashRoute
+  Char123LocaleChar125EncryptHashRoute: typeof Char123LocaleChar125EncryptHashRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/{-$locale}/': {
+      id: '/{-$locale}/'
+      path: '/{-$locale}'
+      fullPath: '/{-$locale}/'
+      preLoaderRoute: typeof Char123LocaleChar125IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{-$locale}/encrypt/hash': {
+      id: '/{-$locale}/encrypt/hash'
+      path: '/{-$locale}/encrypt/hash'
+      fullPath: '/{-$locale}/encrypt/hash'
+      preLoaderRoute: typeof Char123LocaleChar125EncryptHashRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/encrypt/hash': {
+      id: '/api/encrypt/hash'
+      path: '/api/encrypt/hash'
+      fullPath: '/api/encrypt/hash'
+      preLoaderRoute: typeof ApiEncryptHashRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
+  ApiEncryptHashRoute: ApiEncryptHashRoute,
+  Char123LocaleChar125EncryptHashRoute: Char123LocaleChar125EncryptHashRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,9 +1,7 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
-  "home_page": "Home page",
-  "about_page": "About page",
-  "example_message": "Welcome to your i18n app.",
-  "language_label": "Language",
-  "current_locale": "Current locale: {locale}",
-  "learn_router": "Learn Paraglide JS"
+  "title": "Developer Tools",
+  "menu_encrypt": "Encrypt",
+  "menu_encrypt_hash": "Hash Text",
+  "placeholder_input": "Please enter"
 }

@@ -49,6 +49,9 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  --spacing-header: 3rem;
+  --spacing-content: calc(100% - var(--spacing-header));
 }
 
 @layer base {
@@ -61,4 +64,24 @@
   html {
     @apply font-sans;
   }
+}
+
+@utility flex-bc {
+  @apply flex items-center justify-between;
+}
+
+@utility flex-c {
+  @apply flex items-center justify-center;
+}
+
+@utility flex-col-bc {
+  @apply flex-bc flex-col;
+}
+
+@utility flex-col-c {
+  @apply flex-c flex-col;
+}
+
+@utility page-title {
+  @apply scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight first:mt-0;
 }

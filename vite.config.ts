@@ -22,7 +22,11 @@ const config = defineConfig({
     }),
     nitro({ config: { rollupConfig: { external: [/^@sentry\//] } } }),
     tailwindcss(),
-    tanstackStart(),
+    tanstackStart({
+      router: {
+        routesDirectory: 'pages',
+      },
+    }),
     viteReact(),
   ],
 })

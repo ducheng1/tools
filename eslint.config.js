@@ -27,6 +27,9 @@ export default antfu(
         cssConfigPath: './src/styles/tailwind.css',
       },
     },
+    rules: {
+      'tailwindcss/no-custom-classname': 'off',
+    },
   },
   pluginPrettier,
 )
